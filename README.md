@@ -125,7 +125,6 @@ int __io_putchar(int ch)
 }
 /* USER CODE END PFP */
 
-
 int main(void)
 {
   HAL_Init();
@@ -136,7 +135,21 @@ int main(void)
 
   while (1)
   {
- HAL_ADC_Start(&hadc);
+	  HAL_ADC_Start(&hadc);
+	  HAL_ADC_PollForConversion(&hadc,HAL_MAX_DELAY);
+	  readvalue=HAL_ADC_GetValue(&hadc);
+	  printf("Read Analog Value : %d\n",readvalue);
+	  HAL_Delay(3000);
+    
+  }
+
+}
+void SystemClock_Config(void)
+  }
+  sConfig.Channel = ADC_CHANNEL_3;
+  sConfig.Rank = ADC_REGULAR_RANK_1;
+  sConfig.SamplingTime = ADC_SAMPLINGTIME_COMMON_1;
+  if (HAL_ADC_ConfigChannel(&hadc, &sConfig) != HAL_OK)
   {
     Error_Handler();
   } 
@@ -190,6 +203,7 @@ void assert_failed(uint8_t *file, uint32_t line)
 {
 }
 #endif 
+
 ```
 
 
